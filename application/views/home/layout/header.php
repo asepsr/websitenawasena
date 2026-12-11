@@ -135,7 +135,7 @@
                                         <li><a href="<?= base_url() ?>">Home</a></li>
                                         <li><a href="<?= base_url() ?>home/produk">Produk</a></li>
                                         <li><a href="<?= base_url() ?>home/pengumuman">Berita & Informasi</a></li>
-                                        <li><a href="<?= base_url() ?>home/tentangkami">Tentang Kami</a></li>
+                                        <li><a href="<?= base_url('tentangkami') ?>">Tentang Kami</a></li>
                                     </ul>
                                 </nav>
                             </div>

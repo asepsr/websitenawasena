@@ -116,4 +116,9 @@ public function pengumuman($id = null)
     $this->load->view('home/layout/footer');
 }
 
+    public function redirectTentangKami()
+    {
+        redirect('tentangkami', 'location', 301);
+    }
+
 }

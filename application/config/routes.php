@@ -51,6 +51,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
 */
 $route['default_controller'] = 'Home';
 $route['login'] = 'auth/login';
+$route['tentangkami'] = 'home/tentangkami';
+$route['home/tentangkami'] = 'home/redirectTentangKami';
 
 $route['admin/pengumuman']                 = 'pengumuman/index';
 $route['admin/pengumuman/add']             = 'pengumuman/add';

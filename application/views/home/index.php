@@ -159,7 +159,7 @@
 
         <!-- CTA -->
         <div class="d-flex flex-wrap gap-2 mt-3">
-          <a href="<?= base_url('home/tentangkami') ?>" class="aboutX-btn">Hubungi Kami !</a>
+          <a href="<?= base_url('tentangkami') ?>" class="aboutX-btn">Hubungi Kami !</a>
         </div>
       </div>
 
