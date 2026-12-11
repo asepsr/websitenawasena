@@ -54,7 +54,12 @@
  * NOTE: If you change these, also change the error_reporting() code below
  */
 	$ciEnvironment = getenv('CI_ENV');
-	if ((!is_string($ciEnvironment) || $ciEnvironment === '') && isset($_SERVER['CI_ENV']))
+	$productionSecretsFile = __DIR__ . '/application/config/production-secrets.php';
+	if (is_file($productionSecretsFile))
+	{
+		$ciEnvironment = 'production';
+	}
+	elseif ((!is_string($ciEnvironment) || $ciEnvironment === '') && isset($_SERVER['CI_ENV']))
 	{
 		$ciEnvironment = $_SERVER['CI_ENV'];
 	}

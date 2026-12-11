@@ -73,7 +73,23 @@ defined('BASEPATH') or exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
-$getDatabaseEnv = function ($name, $fallback) {
+$productionSecrets = array();
+$productionSecretsFile = APPPATH . 'config/production-secrets.php';
+if (is_file($productionSecretsFile)) {
+	$loadedSecrets = include $productionSecretsFile;
+	if (is_array($loadedSecrets)) {
+		$productionSecrets = $loadedSecrets;
+	}
+}
+$databaseSecrets = isset($productionSecrets['database']) && is_array($productionSecrets['database'])
+	? $productionSecrets['database']
+	: array();
+
+$getDatabaseSetting = function ($key, $name, $fallback) use ($databaseSecrets) {
+	if (isset($databaseSecrets[$key]) && is_scalar($databaseSecrets[$key]) && (string) $databaseSecrets[$key] !== '') {
+		return (string) $databaseSecrets[$key];
+	}
+
 	$value = getenv($name);
 	if ((!is_string($value) || $value === '') && isset($_SERVER[$name])) {
 		$value = $_SERVER[$name];
@@ -85,10 +101,10 @@ $isDevelopment = ENVIRONMENT === 'development';
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => $getDatabaseEnv('DB_HOST', $isDevelopment ? 'localhost' : ''),
-	'username' => $getDatabaseEnv('DB_USERNAME', $isDevelopment ? 'root' : ''),
-	'password' => $getDatabaseEnv('DB_PASSWORD', ''),
-	'database' => $getDatabaseEnv('DB_DATABASE', $isDevelopment ? 'db_koperasi' : ''),
+	'hostname' => $getDatabaseSetting('hostname', 'DB_HOST', $isDevelopment ? 'localhost' : ''),
+	'username' => $getDatabaseSetting('username', 'DB_USERNAME', $isDevelopment ? 'root' : ''),
+	'password' => $getDatabaseSetting('password', 'DB_PASSWORD', ''),
+	'database' => $getDatabaseSetting('database', 'DB_DATABASE', $isDevelopment ? 'db_koperasi' : ''),
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
