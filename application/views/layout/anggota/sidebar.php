@@ -32,7 +32,7 @@
                     </ul>
                 </li>
                 <li>
-                    <a href="<?= base_url() ?>home/pengumuman" target="_blank"> <i class="menu-icon ti-email"></i>Lihat Pengumuman </a>
+                    <a href="<?= base_url('pengumuman') ?>" target="_blank"> <i class="menu-icon ti-email"></i>Lihat Pengumuman </a>
                 </li>
             </ul>
         </div><!-- /.navbar-collapse -->

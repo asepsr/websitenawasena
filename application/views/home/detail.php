@@ -33,7 +33,7 @@
                     foreach ($pengumuman as $i) {
                     ?>
                         <div class="card-body card-block">
-                            <a href="<?= base_url() ?>home/pengumuman" class="btn btn-secondary btn-sm"><i class="fa fa-arrow-left"></i> Back</a>
+                            <a href="<?= base_url('pengumuman') ?>" class="btn btn-secondary btn-sm"><i class="fa fa-arrow-left"></i> Back</a>
                             <center>
                                 <h1><?= $i['judul'] ?></h1>
                                 <?php

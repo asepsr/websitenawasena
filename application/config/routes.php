@@ -51,6 +51,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
 */
 $route['default_controller'] = 'Home';
 $route['login'] = 'auth/login';
+$route['home'] = 'home/redirectHome';
+$route['home/index'] = 'home/redirectHome';
 $route['tentangkami'] = 'home/tentangkami';
 $route['home/tentangkami'] = 'home/redirectTentangKami';
 
@@ -69,15 +71,15 @@ $route['admin/produk/detail/(:num)']       = 'produk/detail/$1';
 $route['pengumuman']            = 'home/pengumuman';
 $route['pengumuman/(:num)']     = 'home/pengumuman/$1';
 
-// (opsional—kalau ada link lama pakai home/…)
-$route['home/pengumuman']       = 'home/pengumuman';
-$route['home/pengumuman/(:num)']= 'home/pengumuman/$1';
+$route['home/pengumuman']       = 'home/redirectPengumuman';
+$route['home/pengumuman/(:num)']= 'home/redirectPengumuman/$1';
 
 // --- Produk & Detail ---
 $route['produk']                = 'home/produk';
 $route['produk/(:num)']         = 'home/produk_detail/$1';
-$route['home/produk']           = 'home/produk';
-$route['home/produk_detail/(:num)'] = 'home/produk_detail/$1';
+$route['home/produk']           = 'home/redirectProduk';
+$route['home/produk/(:num)']    = 'home/redirectProdukDetail/$1';
+$route['home/produk_detail/(:num)'] = 'home/redirectProdukDetail/$1';
 
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;

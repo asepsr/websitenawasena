@@ -133,8 +133,8 @@
                                 <nav>
                                     <ul id="navigation">
                                         <li><a href="<?= base_url() ?>">Home</a></li>
-                                        <li><a href="<?= base_url() ?>home/produk">Produk</a></li>
-                                        <li><a href="<?= base_url() ?>home/pengumuman">Berita & Informasi</a></li>
+                                        <li><a href="<?= base_url('produk') ?>">Produk</a></li>
+                                        <li><a href="<?= base_url('pengumuman') ?>">Berita & Informasi</a></li>
                                         <li><a href="<?= base_url('tentangkami') ?>">Tentang Kami</a></li>
                                     </ul>
                                 </nav>

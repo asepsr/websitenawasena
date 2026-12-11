@@ -121,4 +121,40 @@ public function pengumuman($id = null)
         redirect('tentangkami', 'location', 301);
     }
 
+    public function redirectHome()
+    {
+        redirect(base_url(), 'location', 301);
+    }
+
+    public function redirectPengumuman($id = NULL)
+    {
+        $uri = 'pengumuman';
+        if ($id !== NULL) {
+            $uri .= '/' . (int) $id;
+        } else {
+            $sort = $this->input->get('urut', TRUE);
+            if (is_string($sort) && in_array($sort, array('terlama', 'terbaru'), TRUE)) {
+                $uri .= '?urut=' . rawurlencode($sort);
+            }
+        }
+
+        redirect($uri, 'location', 301);
+    }
+
+    public function redirectProduk()
+    {
+        $uri = 'produk';
+        $category = $this->input->get('kategori', TRUE);
+        if (is_string($category) && $category !== '') {
+            $uri .= '?kategori=' . rawurlencode($this->mapKategori($category));
+        }
+
+        redirect($uri, 'location', 301);
+    }
+
+    public function redirectProdukDetail($id)
+    {
+        redirect('produk/' . (int) $id, 'location', 301);
+    }
+
 }

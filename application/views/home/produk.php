@@ -49,17 +49,17 @@
     <div class="d-flex flex-wrap gap-2 justify-content-center mb-4" id="produkChips">
       <!-- Semua -->
       <a class="chip <?= ($activeAll ? 'active':'') ?>"
-         href="<?= base_url('home/produk?kategori=all') ?>"
+         href="<?= base_url('produk?kategori=all') ?>"
          data-filter="all">Semua</a>
 
       <!-- Funding -> Simpanan -->
       <a class="chip <?= ($activeFunding ? 'active':'') ?>"
-         href="<?= base_url('home/produk?kategori=Simpanan') ?>"
+         href="<?= base_url('produk?kategori=Simpanan') ?>"
          data-filter="Simpanan">Funding</a>
 
       <!-- Lending -> Pembiayaan -->
       <a class="chip <?= ($activeLending ? 'active':'') ?>"
-         href="<?= base_url('home/produk?kategori=Pembiayaan') ?>"
+         href="<?= base_url('produk?kategori=Pembiayaan') ?>"
          data-filter="Pembiayaan">Lending</a>
     </div>
 
@@ -79,7 +79,7 @@
         $excerpt = mb_strimwidth($plain, 0, 120, '…', 'UTF-8');
       ?>
       <div class="col-12 col-md-6 col-lg-4" data-kategori="Simpanan">
-        <a href="<?= base_url('home/produk_detail/'.$pd['id']) ?>"
+        <a href="<?= base_url('produk/'.$pd['id']) ?>"
            class="produk-card teaser h-100 d-block text-decoration-none">
           <div class="produk-icon"><i class="fa fa-university"></i></div>
           <h4 class="produk-title text-center"><?= htmlspecialchars($pd['nama']) ?></h4>
@@ -106,7 +106,7 @@
         $excerpt = mb_strimwidth($plain, 0, 120, '…', 'UTF-8');
       ?>
       <div class="col-12 col-md-6 col-lg-4" data-kategori="Pembiayaan">
-        <a href="<?= base_url('home/produk_detail/'.$pd['id']) ?>"
+        <a href="<?= base_url('produk/'.$pd['id']) ?>"
            class="produk-card teaser h-100 d-block text-decoration-none">
           <div class="produk-icon"><i class="fa fa-credit-card"></i></div>
           <h4 class="produk-title text-center"><?= htmlspecialchars($pd['nama']) ?></h4>

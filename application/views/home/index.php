@@ -197,7 +197,7 @@
     <div class="row g-4 justify-content-center">
       <!-- Funding (map ke: Simpanan) -->
       <div class="col-12 col-md-6 col-lg-5">
-        <a href="<?= base_url('home/produk?kategori=Simpanan') ?>" class="produk-card teaser h-100 d-block text-decoration-none">
+        <a href="<?= base_url('produk?kategori=Simpanan') ?>" class="produk-card teaser h-100 d-block text-decoration-none">
           <div class="produk-icon"><i class="fa fa-university"></i></div>
           <h4 class="produk-title text-center">Funding</h4>
           <p class="produk-desc text-center">
@@ -210,7 +210,7 @@
 
       <!-- Lending (map ke: Pembiayaan) -->
       <div class="col-12 col-md-6 col-lg-5">
-        <a href="<?= base_url('home/produk?kategori=Pembiayaan') ?>" class="produk-card teaser h-100 d-block text-decoration-none">
+        <a href="<?= base_url('produk?kategori=Pembiayaan') ?>" class="produk-card teaser h-100 d-block text-decoration-none">
           <div class="produk-icon"><i class="fa fa-credit-card"></i></div>
           <h4 class="produk-title text-center">Lending</h4>
           <p class="produk-desc text-center">
