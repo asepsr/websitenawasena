@@ -67,7 +67,7 @@ if (strpos($kategori, 'pinjaman') !== false || strpos($kategori, 'pembiayaan') !
         </div>
         
        <div class="phc-cta">
-  <a href="<?= base_url('login?role=anggota') ?>" class="btn btn-gradient">Ajukan Sekarang</a>
+  <a href="<?= base_url('login') ?>" class="btn btn-gradient">Ajukan Sekarang</a>
   <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn btn-outline-gradient">
     <i class="fa fa-whatsapp"></i> Tanya CS
   </a>

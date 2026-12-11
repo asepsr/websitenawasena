@@ -18,17 +18,28 @@ class Auth extends CI_Controller
     public function login()
     {
         $role = $this->input->get('role', TRUE);
+        if ($role !== NULL) {
+            if (is_string($role) && in_array($role, array('anggota', 'pegawai'), TRUE)) {
+                $this->session->set_flashdata('login_role', $role);
+            }
+            redirect('login', 'location', 302);
+            return;
+        }
+
+        $role = $this->session->flashdata('login_role');
         $this->showLogin($role);
     }
 
     public function loginPegawai()
     {
-        redirect('login?role=pegawai', 'refresh');
+        $this->session->set_flashdata('login_role', 'pegawai');
+        redirect('login', 'refresh');
     }
 
     public function loginAnggota()
     {
-        redirect('login?role=anggota', 'refresh');
+        $this->session->set_flashdata('login_role', 'anggota');
+        redirect('login', 'refresh');
     }
 
     private function showLogin($role)
@@ -78,7 +89,8 @@ class Auth extends CI_Controller
             $this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">
                 Verifikasi keamanan gagal. Silakan muat ulang halaman dan coba kembali.
               </div>');
-            redirect('login?role=' . rawurlencode($role));
+            $this->session->set_flashdata('login_role', $role);
+            redirect('login');
             return;
         }
 
@@ -116,7 +128,8 @@ class Auth extends CI_Controller
         $this->session->set_flashdata('message', '<div class="alert alert-danger" role="alert">
             Username atau password salah.
           </div>');
-        redirect('login?role=' . rawurlencode($role));
+        $this->session->set_flashdata('login_role', $role);
+        redirect('login');
     }
 
     private function verifyTurnstile()
@@ -214,7 +227,7 @@ class Auth extends CI_Controller
             $this->session->set_flashdata('message', '<div class="alert alert-success" role="alert">
             Akun anda telah sukses dibuat! Silahkan login!
           </div>');
-            redirect('login?role=anggota');
+            redirect('login');
         }
     }
 
@@ -222,10 +235,6 @@ class Auth extends CI_Controller
     {
         $role = $this->session->userdata('level');
         $this->session->sess_destroy();
-        if ($role === 'pegawai') {
-            redirect('login?role=pegawai', 'refresh');
-        } else {
-            redirect('login?role=anggota', 'refresh');
-        }
+        redirect('login', 'refresh');
     }
 }

@@ -51,7 +51,7 @@
                     </div>
                     <button type="submit" class="btn btn-success btn-flat m-b-30 m-t-30">Register <i class="fa fa-sign-in"></i></button>
                     <div class="register-link m-t-15 text-center">
-                        <p>Sudah memiliki akun? <a href="<?= base_url('login?role=anggota') ?>">Login di sini</a></p>
+                        <p>Sudah memiliki akun? <a href="<?= base_url('login') ?>">Login di sini</a></p>
                     </div>
                 </form>
 				<br><center><p>Repost by <a href='https://stokcoding.com/' title='StokCoding.com' target='_blank'>StokCoding.com</a></p></center>

@@ -11,7 +11,7 @@
                         <input type="text" name="emailorusername" class="form-control" placeholder="Email or Username" autofocus required>
                     </div>
                     <button type="submit" class="btn btn-success">Selanjutnya<i class="fa fa-sign-in"></i></button>
-                    <a href="<?= base_url('login?role=anggota') ?>" class="btn btn-warning">Kembali <i class="fa fa-undo"></i></a>
+                    <a href="<?= base_url('login') ?>" class="btn btn-warning">Kembali <i class="fa fa-undo"></i></a>
                     <div class="register-link m-t-15 text-center">
 
                     </div>
