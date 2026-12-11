@@ -73,12 +73,22 @@ defined('BASEPATH') or exit('No direct script access allowed');
 $active_group = 'default';
 $query_builder = TRUE;
 
+$getDatabaseEnv = function ($name, $fallback) {
+	$value = getenv($name);
+	if ((!is_string($value) || $value === '') && isset($_SERVER[$name])) {
+		$value = $_SERVER[$name];
+	}
+
+	return is_string($value) && $value !== '' ? $value : $fallback;
+};
+$isDevelopment = ENVIRONMENT === 'development';
+
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'localhost',
-	'username' => 'root',
-	'password' => '',
-	'database' => 'db_koperasi',
+	'hostname' => $getDatabaseEnv('DB_HOST', $isDevelopment ? 'localhost' : ''),
+	'username' => $getDatabaseEnv('DB_USERNAME', $isDevelopment ? 'root' : ''),
+	'password' => $getDatabaseEnv('DB_PASSWORD', ''),
+	'database' => $getDatabaseEnv('DB_DATABASE', $isDevelopment ? 'db_koperasi' : ''),
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
