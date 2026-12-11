@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="<?= base_url() ?>assets/home/css/animate.min.css">
     <link rel="stylesheet" href="<?= base_url() ?>assets/home/css/slick.css">
     <link rel="stylesheet" href="<?= base_url() ?>assets/home/css/slicknav.css">
-    <link rel="stylesheet" href="<?= base_url() ?>assets/home/css/style.css?v=127">
+    <link rel="stylesheet" href="<?= base_url() ?>assets/home/css/style.css?v=128">
     <!-- Font — Plus Jakarta Sans (variable 200–800) -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">

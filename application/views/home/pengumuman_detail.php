@@ -21,16 +21,32 @@ $fbShare = 'https://www.facebook.com/sharer/sharer.php?u='.rawurlencode($current
   <!-- progress bar baca -->
   <div class="read-progress"><div class="bar" id="readBar"></div></div>
 
-  <!-- HERO RINGKAS -->
-  <div class="nd-hero">
-    <div class="container">
-      <span class="nd-chip"><i class="fa fa-bullhorn"></i> Pengumuman</span>
-      <h1 class="nd-title"><?= $judul ?></h1>
-      <p class="nd-sub">Diposting: <?= $tanggal ?> • Oleh: <?= $author ?></p>
+  <section class="bradcam_prod bradcam_news">
+    <span class="bp-blob a"></span>
+    <span class="bp-blob b"></span>
+    <span class="bp-dot a"></span>
+    <span class="bp-dot b"></span>
+    <span class="bp-beam"></span>
+
+    <div class="container text-center">
+      <nav class="bp-bc" aria-label="breadcrumb">
+        <ol>
+          <li><a href="<?= base_url() ?>">Beranda</a></li>
+          <li><a href="<?= base_url('pengumuman') ?>">Berita &amp; Informasi</a></li>
+        </ol>
+      </nav>
     </div>
-  </div>
+
+    <div class="bp-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,80 C240,130 480,20 720,60 C960,100 1200,30 1440,70 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </section>
 
   <div class="container py-4">
+    <h1 class="nd-article-title"><?= $judul ?></h1>
+
     <!-- META BAR -->
     <div class="nd-meta mb-14">
       <div class="left">
@@ -56,7 +72,7 @@ $fbShare = 'https://www.facebook.com/sharer/sharer.php?u='.rawurlencode($current
       </div>
     </div>
 
-    <div class="row gap-14">
+    <div class="row">
       <!-- KONTEN UTAMA -->
       <div class="col-lg-8 nd-main">
         <?php if (!$tiada): ?>

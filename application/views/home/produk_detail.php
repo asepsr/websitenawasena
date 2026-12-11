@@ -5,58 +5,33 @@ if (!isset($produk_detail) && isset($produk)) {
     $produk_detail = $produk;
 }
 
-// tentukan background berdasarkan kategori
-$kategori = strtolower(trim($produk['kategori'] ?? ''));
-
-// cek apakah termasuk kata kunci pinjaman atau pembiayaan
-if (strpos($kategori, 'pinjaman') !== false || strpos($kategori, 'pembiayaan') !== false) {
-    $bgImage = base_url('assets/home/img/banner/bgproduk3.jpeg');
-} else {
-    $bgImage = base_url('assets/home/img/banner/bgproduk2.jpg');
-}
 ?>
 
-<section id="nawasena-hero" style="
-  background:
-    linear-gradient(160deg, rgba(9,32,63,0.95) 0%, rgba(0,75,124,0.88) 10%, rgba(0,162,201,0.85) 60%),
-    url('<?= $bgImage ?>');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-">
+<section class="bradcam_prod">
+  <span class="bp-blob a"></span>
+  <span class="bp-blob b"></span>
+  <span class="bp-dot a"></span>
+  <span class="bp-dot b"></span>
+  <span class="bp-beam"></span>
 
-  <!-- dekor -->
-  <span class="ph-blob a"></span>
-  <span class="ph-blob b"></span>
-  <span class="ph-dots"></span>
-
-  <div class="container">
-    <div class="row">
-      <div class="col-xl-12">
-        <div class="ph-wrap">
-          <span class="ph-chip">
-            <i class="fa <?= ($produk['kategori']==='Simpanan'?'fa-university':'fa-credit-card') ?>"></i>
-            <?= htmlspecialchars($produk['kategori'] ?? 'Produk') ?>
-          </span>
-
-          <h1 class="ph-title"><?= htmlspecialchars($produk['nama']) ?></h1>
-          <p class="ph-sub">Detail Produk</p>
-        </div>
-      </div>
-    </div>
+  <div class="container text-center">
+    <nav class="bp-bc" aria-label="breadcrumb">
+      <ol>
+        <li><a href="<?= base_url() ?>">Beranda</a></li>
+        <li><a href="<?= base_url('produk') ?>">Produk</a></li>
+      </ol>
+    </nav>
   </div>
 
-  <!-- wave pemisah -->
-  <div id="nawasena-wave" aria-hidden="true">
-    <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-      <path d="M0,60 C360,120 1080,0 1440,70 L1440,140 L0,140 Z" fill="#ffffff"></path>
+  <div class="bp-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,80 C240,130 480,20 720,60 C960,100 1200,30 1440,70 L1440,120 L0,120 Z"></path>
     </svg>
   </div>
-
 </section>
 
 
-<div class="container py-5">
+<div class="container py-4">
   <div class="row justify-content-center">
     <div class="col-lg-10">
 
